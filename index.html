@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funciones y Precálculo — 12vo Grado</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    tags: 'none'
+  },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0f0e0b;
+    --surface: #181713;
+    --card: #1e1c17;
+    --border: #2e2b22;
+    --accent: #e8c84a;
+    --accent2: #e07b3a;
+    --accent3: #5eb8a0;
+    --text: #e8e4d8;
+    --text-muted: #8a8470;
+    --text-dim: #5a5648;
+    --heading-font: 'Playfair Display', Georgia, serif;
+    --body-font: 'Source Serif 4', Georgia, serif;
+    --mono-font: 'IBM Plex Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.6s 0.15s ease forwards;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    margin-top: 1.25rem;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 1.05rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s ease forwards;
+  }
+
+  .hero-tags {
+    margin-top: 1.5rem;
+    display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.45s ease forwards;
+  }
+
+  .tag {
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--border);
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── NAV PILLS ── */
+  .toc {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,14,11,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .toc a {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .toc a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ── READ FIRST ── */
+  .read-first {
+    margin: 3rem auto;
+    max-width: 900px;
+    padding: 0 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s ease forwards;
+  }
+
+  .alert-box {
+    background: linear-gradient(135deg, #1a1800 0%, #1e1c17 100%);
+    border: 1px solid var(--accent);
+    border-left: 4px solid var(--accent);
+    padding: 1.75rem 2rem;
+    position: relative;
+  }
+
+  .alert-box::before {
+    content: 'LEE ESTO PRIMERO';
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .alert-box p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .alert-box p:last-child { margin-bottom: 0; }
+
+  .alert-box strong { color: var(--accent2); font-style: normal; }
+
+  /* ── DECISION TABLE ── */
+  .decision-section {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+
+  .section-label {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .decision-section h2 {
+    font-family: var(--heading-font);
+    font-size: 1.6rem;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  thead tr {
+    background: var(--card);
+    border-bottom: 2px solid var(--accent);
+  }
+
+  th {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 0.85rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  tr:hover td { background: rgba(232,200,74,0.03); }
+
+  td:first-child { color: var(--text); }
+  td:nth-child(2) { color: var(--accent3); }
+
+  .MJX-TEX { font-size: 1em !important; }
+
+  /* ── CONCEPT CARDS ── */
+  .concepts {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .concept-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem 2.25rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .concept-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+
+  .concept-card.green::before { background: var(--accent3); }
+  .concept-card.orange::before { background: var(--accent2); }
+
+  .concept-num {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    margin-bottom: 0.35rem;
+  }
+
+  .concept-card h2 {
+    font-family: var(--heading-font);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+
+  .concept-card h3 {
+    font-family: var(--mono-font);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  .green h3 { color: var(--accent3); }
+  .orange h3 { color: var(--accent2); }
+
+  .concept-card p {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .analogy {
+    background: rgba(255,255,255,0.03);
+    border-left: 2px solid var(--text-dim);
+    padding: 0.85rem 1.1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 0.88rem;
+  }
+
+  .example-block {
+    background: #131210;
+    border: 1px solid var(--border);
+    padding: 1.1rem 1.35rem;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+
+  .example-block .ex-label {
+    font-family: var(--mono-font);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .example-block .steps {
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  .example-block .result {
+    margin-top: 0.5rem;
+    font-family: var(--mono-font);
+    font-size: 0.82rem;
+    color: var(--accent3);
+  }
+
+  .type-table-wrap { overflow-x: auto; margin: 1rem 0; }
+
+  .type-table {
+    width: 100%;
+    font-size: 0.82rem;
+  }
+
+  .type-table th {
+    font-size: 0.6rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .type-table td {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    padding: 0.15rem 0.55rem;
+    background: rgba(94,184,160,0.12);
+    color: var(--accent3);
+    margin: 0.1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .pill.yellow {
+    background: rgba(232,200,74,0.1);
+    color: var(--accent);
+  }
+
+  .pill.orange {
+    background: rgba(224,123,58,0.12);
+    color: var(--accent2);
+  }
+
+  /* ── OP TABLE ── */
+  .op-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+
+  .op-item {
+    background: #131210;
+    border: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+  }
+
+  .op-item .op-name {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  /* ── PROCESS STEPS ── */
+  .process-steps {
+    counter-reset: step;
+    margin: 1rem 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    counter-increment: step;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .green .step-num { background: var(--accent3); }
+  .orange .step-num { background: var(--accent2); }
+
+  .step-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* ── WARNING ── */
+  .warning {
+    background: rgba(224,123,58,0.08);
+    border: 1px solid rgba(224,123,58,0.3);
+    border-left: 3px solid var(--accent2);
+    padding: 0.85rem 1.1rem;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+    color: var(--accent2);
+  }
+
+  .warning::before {
+    content: '⚠ ';
+    font-weight: bold;
+  }
+
+  /* ── CHEATSHEET ── */
+  .cheatsheet {
+    max-width: 900px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+  }
+
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .cheat-block {
+    background: var(--card);
+    padding: 1.5rem;
+  }
+
+  .cheat-block h3 {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .cheat-block ul {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  .cheat-block ul li::before {
+    content: '→ ';
+    color: var(--text-dim);
+    font-family: var(--mono-font);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .op-grid { grid-template-columns: 1fr; }
+    .cheat-grid { grid-template-columns: 1fr; }
+    .concept-card { padding: 1.5rem 1.25rem; }
+    th, td { padding: 0.6rem 0.65rem; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-label">Matemáticas Precálculo · 12vo Grado</div>
+  <h1>Funciones y <span>Precálculo</span></h1>
+  <p class="hero-sub">Dominio · Operaciones · Composición · Inversa</p>
+  <div class="hero-tags">
+    <span class="tag">Dominio</span>
+    <span class="tag">Rango</span>
+    <span class="tag">Evaluación</span>
+    <span class="tag">f+g · f/g</span>
+    <span class="tag">f∘g</span>
+    <span class="tag">f⁻¹</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="toc">
+  <a href="#intro">Intro</a>
+  <a href="#tabla">Tabla Maestra</a>
+  <a href="#c1">Función</a>
+  <a href="#c2">Evaluación</a>
+  <a href="#c3">Dominio</a>
+  <a href="#c4">Operaciones</a>
+  <a href="#c5">Composición</a>
+  <a href="#c6">Inversa</a>
+  <a href="#cheat">Cheatsheet</a>
+</nav>
+
+<!-- LEE ESTO PRIMERO -->
+<section id="intro" class="read-first">
+  <div class="alert-box">
+    <p>Este documento cubre: <strong>funciones</strong> (definición, dominio, rango), <strong>operaciones</strong> con funciones, <strong>composición</strong> e <strong>inversa</strong>.</p>
+    <p>Lo más probable en el taller: dominio de funciones con raíz o denominador, operaciones \((f+g,\ f/g)\), composición \(f(g(x))\) y cálculo de la función inversa \(f^{-1}(x)\).</p>
+    <p><strong>Conexión con desigualdades:</strong> para hallar el dominio de funciones con raíz cuadrada o logaritmo, deberás resolver una inecuación.</p>
+  </div>
+</section>
+
+<!-- TABLA MAESTRA -->
+<section id="tabla" class="decision-section">
+  <div class="section-label">Referencia rápida</div>
+  <h2>Tabla Maestra de Decisión</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Si tienes…</th>
+          <th>Y quieres…</th>
+          <th>Usa esta herramienta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>\(f(x)\) con raíz cuadrada</td>
+          <td>El dominio</td>
+          <td>Plantear \(\text{radicando} \ge 0\) y resolver la inecuación</td>
+        </tr>
+        <tr>
+          <td>\(f(x)\) con denominador</td>
+          <td>El dominio</td>
+          <td>Igualar denominador a \(0\), excluir esos valores</td>
+        </tr>
+        <tr>
+          <td>\(f(x)\) con logaritmo</td>
+          <td>El dominio</td>
+          <td>Plantear \(\text{argumento} > 0\) y resolver la inecuación</td>
+        </tr>
+        <tr>
+          <td>\(f(x)\) y \(g(x)\)</td>
+          <td>Suma / Resta / Producto</td>
+          <td>\((f+g)(x) = f(x)+g(x)\). Dominio: \(D_f \cap D_g\)</td>
+        </tr>
+        <tr>
+          <td>\(f(x)\) y \(g(x)\)</td>
+          <td>El cociente</td>
+          <td>\(\left(\dfrac{f}{g}\right)(x) = \dfrac{f(x)}{g(x)}\), además \(g(x) \ne 0\)</td>
+        </tr>
+        <tr>
+          <td>\(f(x)\) y \(g(x)\)</td>
+          <td>La composición</td>
+          <td>\((f \circ g)(x) = f(g(x))\): primero aplica \(g\), luego \(f\)</td>
+        </tr>
+        <tr>
+          <td>\(f(x)\)</td>
+          <td>La función inversa</td>
+          <td>Despejar \(x\), intercambiar variables. Solo si \(f\) es inyectiva</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── CONCEPTOS ── -->
+<div class="concepts">
+
+  <!-- CONCEPTO 1 -->
+  <div id="c1" class="concept-card">
+    <div class="concept-num">CONCEPTO 01 · ESENCIAL</div>
+    <h2>¿Qué es una Función?</h2>
+
+    <h3>Definición</h3>
+    <p>Una función \(f\) es una regla que asigna a cada valor de \(x\) (entrada) exactamente <strong>un</strong> valor \(y\) (salida):</p>
+    \[ y = f(x) \]
+    <p>\(x\) = variable independiente (entrada) &nbsp;|&nbsp; \(y\) = variable dependiente (salida)</p>
+
+    <div class="analogy">
+      🪙 Analogía: una máquina expendedora. Metes una moneda \((x)\) y la máquina te da <em>un</em> producto específico \((y)\). Si la misma moneda pudiera dar dos productos distintos, no sería una función.
+    </div>
+
+    <h3>Tipos comunes</h3>
+    <div class="type-table-wrap">
+      <table class="type-table">
+        <thead><tr><th>Tipo</th><th>Ejemplo</th><th>Dominio típico</th></tr></thead>
+        <tbody>
+          <tr><td>Polinomial</td><td>\(f(x) = x^3 - 4x\)</td><td>\(\mathbb{R}\)</td></tr>
+          <tr><td>Racional</td><td>\(f(x) = \dfrac{x-3}{x+5}\)</td><td>\(\mathbb{R} \setminus \{-5\}\)</td></tr>
+          <tr><td>Irracional par</td><td>\(f(x) = \sqrt{x-4}\)</td><td>Radicando \(\ge 0\)</td></tr>
+          <tr><td>Irracional impar</td><td>\(f(x) = \sqrt[3]{x}\)</td><td>\(\mathbb{R}\)</td></tr>
+          <tr><td>Logarítmica</td><td>\(f(t) = \log(2t-4)\)</td><td>Argumento \(> 0\)</td></tr>
+          <tr><td>Exponencial</td><td>\(f(x) = e^{4x}\)</td><td>\(\mathbb{R}\)</td></tr>
+          <tr><td>Valor absoluto</td><td>\(f(x) = |x+3|\)</td><td>\(\mathbb{R}\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CONCEPTO 2 -->
+  <div id="c2" class="concept-card green">
+    <div class="concept-num">CONCEPTO 02 · ESENCIAL</div>
+    <h2>Evaluación de una Función</h2>
+
+    <h3>Definición</h3>
+    <p>Evaluar \(f(a)\) significa sustituir \(x = a\) en la expresión de \(f(x)\) y simplificar.</p>
+
+    <h3>Proceso</h3>
+    <div class="process-steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Identifica la expresión de \(f(x)\)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Sustituye cada \(x\) por el valor dado \((a)\)</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Simplifica la expresión resultante</div></div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo 1 — Evaluación directa</div>
+      <div class="steps">
+        Sea \(f(x) = 3x^2 - 5x - 2\). Hallar \(f(-3)\).
+        \[ f(-3) = 3(-3)^2 - 5(-3) - 2 = 3(9) + 15 - 2 = 27 + 15 - 2 \]
+      </div>
+      <div class="result">\( f(-3) = 40 \)</div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo 2 — Punto fuera del dominio</div>
+      <div class="steps">
+        Sea \(s(t) = \sqrt{t - 5}\). Hallar \(s(4)\).
+        \[ s(4) = \sqrt{4 - 5} = \sqrt{-1} \]
+        No existe en los reales ⇒ el punto \(x = 4\) <strong>no está en el dominio</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPTO 3 -->
+  <div id="c3" class="concept-card orange">
+    <div class="concept-num">CONCEPTO 03 · ESENCIAL</div>
+    <h2>Dominio y Rango</h2>
+
+    <h3>Dominio \((D)\)</h3>
+    <p>Todos los valores de \(x\) para los cuales la función <strong>está definida</strong> (produce un resultado real). Es el conjunto de entradas válidas.</p>
+
+    <h3>Rango / Imagen \((R)\)</h3>
+    <p>Todos los valores posibles de \(y = f(x)\) cuando \(x\) recorre el dominio. Es el conjunto de salidas posibles.</p>
+
+    <div class="analogy">
+      👕 Analogía: una tienda de ropa. El dominio son todas las tallas que <em>tienen en stock</em>. El rango son todos los colores disponibles. No puedes pedir una talla fuera del dominio.
+    </div>
+
+    <h3>Reglas para encontrar el Dominio</h3>
+    <div class="type-table-wrap">
+      <table class="type-table">
+        <thead><tr><th>Tipo</th><th>Restricción</th><th>Proceso</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Polinomial</td>
+            <td>Ninguna</td>
+            <td>\(D = \mathbb{R}\)</td>
+            <td>\(f(x)=x^3-4\Rightarrow D=\mathbb{R}\)</td>
+          </tr>
+          <tr>
+            <td>Racional</td>
+            <td>\(Q(x)\ne 0\)</td>
+            <td>Igualar denom. a \(0\), excluir</td>
+            <td>\(\dfrac{1}{x+5}:\ x\ne-5\Rightarrow D=\mathbb{R}\setminus\{-5\}\)</td>
+          </tr>
+          <tr>
+            <td>Raíz cuadrada</td>
+            <td>Radicando \(\ge 0\)</td>
+            <td>Resolver \(\ge 0\)</td>
+            <td>\(\sqrt{x-5}:\ x\ge5\Rightarrow D=[5,+\infty)\)</td>
+          </tr>
+          <tr>
+            <td>Raíz cúbica</td>
+            <td>Ninguna</td>
+            <td>\(D = \mathbb{R}\)</td>
+            <td>\(\sqrt[3]{x-1}\Rightarrow D=\mathbb{R}\)</td>
+          </tr>
+          <tr>
+            <td>Logaritmo</td>
+            <td>Argumento \(>0\)</td>
+            <td>Resolver \(> 0\)</td>
+            <td>\(\log(2x-3):\ x>\tfrac{3}{2}\Rightarrow D=\left(\tfrac{3}{2},+\infty\right)\)</td>
+          </tr>
+          <tr>
+            <td>Raíz en denom.</td>
+            <td>Radicando \(>0\) (estricto)</td>
+            <td>Resolver \(> 0\)</td>
+            <td>\(\dfrac{x}{\sqrt{3-x}}:\ x<3\Rightarrow D=(-\infty,3)\)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Ejemplos de Dominio</h3>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo 1 — Función Racional</div>
+      <div class="steps">
+        \[ f(x) = \dfrac{x}{x^2 - 5x - 6} \]
+        Factorizar denominador: \((x-6)(x+1)=0 \Rightarrow x=6\) o \(x=-1\)
+      </div>
+      <div class="result">\( D = \mathbb{R}\setminus\{-1,\,6\} = (-\infty,-1)\cup(-1,6)\cup(6,+\infty) \)</div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo 2 — Raíz Cuadrada</div>
+      <div class="steps">
+        \[ f(x) = \sqrt{x^2 - 16} \]
+        \[ x^2-16\ge 0 \;\Rightarrow\; (x-4)(x+4)\ge 0 \]
+        La parábola vale \(\ge 0\) fuera de las raíces (extremos incluidos).
+      </div>
+      <div class="result">\( D = (-\infty,-4]\cup[4,+\infty) \)</div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo 3 — Logaritmo</div>
+      <div class="steps">
+        \[ f(x) = \log(2x - 3) \]
+        \[ 2x-3>0 \;\Rightarrow\; x > \tfrac{3}{2} \]
+      </div>
+      <div class="result">\( D = \left(\tfrac{3}{2},\,+\infty\right) \)</div>
+    </div>
+  </div>
+
+  <!-- CONCEPTO 4 -->
+  <div id="c4" class="concept-card">
+    <div class="concept-num">CONCEPTO 04 · ESENCIAL</div>
+    <h2>Operaciones con Funciones</h2>
+
+    <h3>Definición</h3>
+    <p>Dadas \(f\) y \(g\), podemos sumarlas, restarlas, multiplicarlas o dividirlas. El dominio de la nueva función es la <strong>intersección</strong> de los dominios individuales.</p>
+
+    <div class="op-grid">
+      <div class="op-item">
+        <div class="op-name">Suma</div>
+        \((f+g)(x) = f(x)+g(x)\)
+        <br><small style="color:var(--text-dim)">Dom: \(D_f\cap D_g\)</small>
+      </div>
+      <div class="op-item">
+        <div class="op-name">Resta</div>
+        \((f-g)(x) = f(x)-g(x)\)
+        <br><small style="color:var(--text-dim)">Dom: \(D_f\cap D_g\)</small>
+      </div>
+      <div class="op-item">
+        <div class="op-name">Producto</div>
+        \((f\cdot g)(x) = f(x)\cdot g(x)\)
+        <br><small style="color:var(--text-dim)">Dom: \(D_f\cap D_g\)</small>
+      </div>
+      <div class="op-item">
+        <div class="op-name">Cociente</div>
+        \(\left(\dfrac{f}{g}\right)(x)=\dfrac{f(x)}{g(x)}\)
+        <br><small style="color:var(--text-dim)">Dom: \(D_f\cap D_g\), además \(g(x)\ne 0\)</small>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo completo</div>
+      <div class="steps">
+        Sean \(f(x)=x^2-7x+10\) y \(g(x)=x-5\), ambas con \(D=\mathbb{R}\).
+        \[
+          (f+g)(x) = x^2-7x+10 + x-5 = x^2-6x+5
+        \]
+        \[
+          (f-g)(x) = x^2-7x+10-(x-5) = x^2-8x+15
+        \]
+        \[
+          (f\cdot g)(x) = (x^2-7x+10)(x-5) = x^3-12x^2+45x-50
+        \]
+        \[
+          \left(\frac{f}{g}\right)(x) = \frac{x^2-7x+10}{x-5} = \frac{(x-5)(x-2)}{x-5} = x-2,\quad x\ne 5
+        \]
+      </div>
+    </div>
+
+    <div class="warning">En el cociente se simplifica, pero se debe declarar explícitamente que \(x \ne 5\).</div>
+  </div>
+
+  <!-- CONCEPTO 5 -->
+  <div id="c5" class="concept-card green">
+    <div class="concept-num">CONCEPTO 05 · ESENCIAL</div>
+    <h2>Función Composición</h2>
+
+    <h3>Definición</h3>
+    <p>La composición \((f\circ g)(x)=f(g(x))\) significa aplicar \(g\) primero, y luego aplicar \(f\) al resultado.</p>
+
+    <div class="analogy">
+      🪥 Analogía: lavarse los dientes. Primero pones pasta \((g)\), luego cepillas \((f)\). El orden importa: \(f\circ g\) ≠ \(g\circ f\).
+    </div>
+
+    <h3>Proceso para \((f\circ g)(x)=f(g(x))\)</h3>
+    <div class="process-steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Escribe la expresión de \(g(x)\)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Sustituye cada \(x\) de \(f(x)\) por la expresión completa de \(g(x)\)</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Simplifica la expresión resultante</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Dominio: \(D=\{x\in D_g \mid g(x)\in D_f\}\)</div></div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo 1 — Composición básica</div>
+      <div class="steps">
+        Sean \(f(x)=x+3\) y \(g(x)=\dfrac{x}{x-1}\).
+        \[
+          (f\circ g)(x) = f\!\left(\frac{x}{x-1}\right) = \frac{x}{x-1}+3 = \frac{x+3(x-1)}{x-1} = \frac{4x-3}{x-1}
+        \]
+        \[
+          (g\circ f)(x) = g(x+3) = \frac{x+3}{(x+3)-1} = \frac{x+3}{x+2}
+        \]
+      </div>
+      <div class="result">\((f\circ g) \ne (g\circ f)\) — ¡el orden importa!</div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo 2 — Descomposición</div>
+      <div class="steps">
+        Descomponer \(F(x)=\sqrt{(x+4)^2-5}\) en \(f(g(h(x)))\).
+        \[
+          h(x)=x+4,\quad g(x)=x^2-5,\quad f(x)=\sqrt{x}
+        \]
+        Verificación:
+        \[
+          f(g(h(x)))=f(g(x+4))=f\!\left((x+4)^2-5\right)=\sqrt{(x+4)^2-5}\;\checkmark
+        \]
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPTO 6 -->
+  <div id="c6" class="concept-card orange">
+    <div class="concept-num">CONCEPTO 06 · ESENCIAL</div>
+    <h2>Función Inversa</h2>
+
+    <h3>Definición</h3>
+    <p>La función inversa \(f^{-1}(x)\) "deshace" lo que hizo \(f(x)\). Si \(f\) lleva \(a\to b\), entonces \(f^{-1}\) lleva \(b\to a\).</p>
+    <p><strong>Condición:</strong> \(f\) debe ser <em>inyectiva</em> (biyectiva en su dominio) para tener inversa.</p>
+
+    <div class="analogy">
+      🪥 Si poner pasta es \(f(x)\), la función inversa sería quitar la pasta. Solo funciona si cada acción tiene exactamente un "deshacer". Si dos \(x\) distintas dan el mismo \(y\), no puedes saber a cuál de las dos volver.
+    </div>
+
+    <h3>Proceso para hallar \(f^{-1}(x)\)</h3>
+    <div class="process-steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Escribir \(y = f(x)\)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Despejar \(x\) en términos de \(y\)</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Intercambiar \(x\) e \(y\) (escribir \(f^{-1}(x)\))</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Verificar: \(f(f^{-1}(x))=x\) y \(f^{-1}(f(x))=x\)</div></div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo 1 — Cúbica</div>
+      <div class="steps">
+        \(f(x) = x^3 - 3\)
+        \[
+          y = x^3-3 \;\Rightarrow\; x^3 = y+3 \;\Rightarrow\; x = \sqrt[3]{y+3}
+        \]
+      </div>
+      <div class="result">\( f^{-1}(x) = \sqrt[3]{x+3} \)</div>
+      <div class="steps" style="margin-top:0.5rem">
+        Verificación: \(f(f^{-1}(x)) = \left(\sqrt[3]{x+3}\right)^3-3 = x+3-3 = x\;\checkmark\)
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-label">Ejemplo 2 — Lineal</div>
+      <div class="steps">
+        \(f(x) = 3x - 12\)
+        \[
+          y = 3x-12 \;\Rightarrow\; y+12=3x \;\Rightarrow\; x = \dfrac{y}{3}+4
+        \]
+      </div>
+      <div class="result">\( f^{-1}(x) = \dfrac{x}{3}+4 \)</div>
+      <div class="steps" style="margin-top:0.5rem">
+        Verificación: \(f\!\left(\tfrac{x}{3}+4\right)=3\!\left(\tfrac{x}{3}+4\right)-12=x+12-12=x\;\checkmark\)
+      </div>
+    </div>
+
+    <h3>Propiedades</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted)">
+      \(D(f^{-1}) = R(f)\) y \(R(f^{-1}) = D(f)\)
+      <br>
+      \((f\circ f^{-1})(x)=x\) &nbsp;&amp;&amp;&nbsp; \((f^{-1}\circ f)(x)=x\)
+      <br>
+      La gráfica de \(f^{-1}\) es el reflejo de \(f\) sobre la recta \(y=x\).
+      <br>
+      \((f^{-1})^{-1} = f\)
+    </p>
+
+    <h3>Errores Comunes</h3>
+    <div class="warning">
+      \(f^{-1}(x)\) <strong>NO</strong> es \(\dfrac{1}{f(x)}\). Son conceptos distintos.
+    </div>
+    <div class="warning">
+      \(f(x)=x^2\) <strong>NO</strong> tiene inversa en \(\mathbb{R}\) (no es inyectiva). Se restringe a \(x\ge 0\).
+    </div>
+    <div class="warning">
+      Siempre verificar con \(f(f^{-1}(x))=x\) antes de dar como respuesta final.
+    </div>
+  </div>
+
+</div><!-- /concepts -->
+
+<!-- CHEATSHEET -->
+<section id="cheat" class="cheatsheet">
+  <div class="section-label">Resumen final</div>
+  <h2 style="font-family:var(--heading-font);font-size:1.6rem;margin-bottom:1.25rem">Cheatsheet — Todas las fórmulas</h2>
+  <div class="cheat-grid">
+    <div class="cheat-block">
+      <h3>Dominio — Reglas rápidas</h3>
+      <ul>
+        <li>Polinomial \(\Rightarrow D=\mathbb{R}\)</li>
+        <li>Racional: \(\text{denom}\ne 0\) → excluir valores</li>
+        <li>Raíz cuadrada: \(\text{radicando}\ge 0\) (inecuación)</li>
+        <li>Raíz cúbica: \(D=\mathbb{R}\)</li>
+        <li>Logaritmo: argumento \(>0\) (inecuación)</li>
+        <li>Raíz en denom.: radicando \(>0\) (estricto)</li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h3>Operaciones</h3>
+      <ul>
+        <li>\((f+g)(x)=f(x)+g(x),\quad D=D_f\cap D_g\)</li>
+        <li>\((f-g)(x)=f(x)-g(x),\quad D=D_f\cap D_g\)</li>
+        <li>\((f\cdot g)(x)=f(x)\cdot g(x),\quad D=D_f\cap D_g\)</li>
+        <li>\(\left(\dfrac{f}{g}\right)(x)=\dfrac{f(x)}{g(x)},\quad g(x)\ne 0\)</li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h3>Composición</h3>
+      <ul>
+        <li>\((f\circ g)(x)=f(g(x))\)</li>
+        <li>Primero \(g\), luego \(f\). <strong>El orden importa.</strong></li>
+        <li>En general: \((f\circ g)\ne(g\circ f)\)</li>
+        <li>Dom: \(\{x\in D_g \mid g(x)\in D_f\}\)</li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h3>Función Inversa</h3>
+      <ul>
+        <li>\(y=f(x)\Rightarrow\) despejar \(x\Rightarrow\) intercambiar \(\Rightarrow f^{-1}(x)\)</li>
+        <li>Solo si \(f\) es inyectiva (biyectiva en su dominio)</li>
+        <li>\(f^{-1}\ne\dfrac{1}{f}\) — error clásico</li>
+        <li>Verificar siempre: \(f(f^{-1}(x))=x\)</li>
+        <li>Inyectiva: línea horizontal toca la gráfica una sola vez</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Matemáticas Precálculo · 12vo Grado · Documento de Conceptos
+</footer>
+
+<script>
+  // Intersection Observer para animar las cards al hacer scroll
+  const cards = document.querySelectorAll('.concept-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  cards.forEach(c => observer.observe(c));
+</script>
+</body>
+</html>
